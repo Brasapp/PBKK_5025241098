@@ -1,0 +1,19 @@
+# Automation (kept local, not part of the coursework)
+extract.py
+requirements_extract.txt
+clean_room_builder/
+rubrics/
+output/
+state.json
+state.json.tmp
+
+# Class data: contains other students' names and NRPs
+DATABASE/
+
+# Secrets
+.env
+.env.example
+
+# Python caches
+__pycache__/
+.pytest_cache/

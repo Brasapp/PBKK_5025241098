@@ -1,0 +1,85 @@
+<Window x:Class="StudentRegistration.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Student Registration" Height="600" Width="1000"
+        MinHeight="500" MinWidth="820" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#1E3A8A" Padding="16,12">
+            <StackPanel>
+                <TextBlock Text="Student Registration" Foreground="White" FontSize="20" FontWeight="Bold" />
+                <TextBlock Text="Form pendaftaran mahasiswa baru" Foreground="#C7D2FE" />
+            </StackPanel>
+        </Border>
+
+        <Grid Margin="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Form registrasi -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Label}" Text="NIM *" />
+                    <TextBox x:Name="txtNim" MaxLength="10" />
+
+                    <TextBlock Style="{StaticResource Label}" Text="Nama Lengkap *" />
+                    <TextBox x:Name="txtName" MaxLength="100" />
+
+                    <TextBlock Style="{StaticResource Label}" Text="Email *" />
+                    <TextBox x:Name="txtEmail" />
+
+                    <TextBlock Style="{StaticResource Label}" Text="No. HP" />
+                    <TextBox x:Name="txtPhone" MaxLength="15" />
+
+                    <TextBlock Style="{StaticResource Label}" Text="Program Studi *" />
+                    <ComboBox x:Name="cmbProgram">
+                        <ComboBoxItem Content="Teknik Informatika" />
+                        <ComboBoxItem Content="Sistem Informasi" />
+                        <ComboBoxItem Content="Teknologi Informasi" />
+                        <ComboBoxItem Content="Rekayasa Perangkat Lunak" />
+                    </ComboBox>
+
+                    <TextBlock Style="{StaticResource Label}" Text="Jenis Kelamin *" />
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="rbMale" Content="Laki-laki" GroupName="Gender" Margin="0,0,16,0" />
+                        <RadioButton x:Name="rbFemale" Content="Perempuan" GroupName="Gender" />
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource Label}" Text="Tanggal Lahir *" />
+                    <DatePicker x:Name="dpBirthDate" />
+
+                    <TextBlock x:Name="txtErrors" Foreground="#B91C1C" TextWrapping="Wrap" Margin="0,12,0,0" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="btnRegister" Content="Daftar" IsDefault="True" Click="BtnRegister_Click" />
+                        <Button x:Name="btnReset" Content="Reset Form" Click="BtnReset_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Daftar mahasiswa terdaftar -->
+            <DockPanel Grid.Column="2">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="Mahasiswa Terdaftar: " FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock x:Name="txtCount" Text="0" FontWeight="Bold" FontSize="14" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button x:Name="btnDelete" Content="Hapus Terpilih" Click="BtnDelete_Click" />
+                </StackPanel>
+                <DataGrid x:Name="gridStudents" AutoGenerateColumns="False" IsReadOnly="True"
+                          SelectionMode="Single" CanUserAddRows="False" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="NIM" Binding="{Binding Nim}" />
+                        <DataGridTextColumn Header="Nama" Binding="{Binding FullName}" Width="*" />
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*" />
+                        <DataGridTextColumn Header="Prodi" Binding="{Binding StudyProgram}" />
+                        <DataGridTextColumn Header="JK" Binding="{Binding Gender}" />
+                        <DataGridTextColumn Header="Tgl Lahir" Binding="{Binding BirthDate, StringFormat=dd/MM/yyyy}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- .NET Framework 4.8 (bukan .NET Core / .NET 5+), sesuai materi Pertemuan 1 -->
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>LatihanDotNet</RootNamespace>
+  </PropertyGroup>
+</Project>

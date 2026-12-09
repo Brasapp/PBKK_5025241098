@@ -1,0 +1,21 @@
+:root {
+    --se-primary: #ff6b35;
+    --se-primary-dark: #e5531f;
+    --se-dark: #1f2937;
+}
+body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--se-dark); }
+.text-brand { color: var(--se-primary) !important; }
+.btn-brand { background: var(--se-primary); border-color: var(--se-primary); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: var(--se-primary-dark); border-color: var(--se-primary-dark); color: #fff; }
+.hero { background: linear-gradient(135deg, #fff4ee 0%, #ffe0d1 100%); }
+.hero-badge { background: #fff; border-radius: 2rem; padding: .35rem 1rem; display: inline-block; font-weight: 600; }
+.hero-art { font-size: 10rem; color: var(--se-primary); line-height: 1; }
+.category-card { transition: transform .15s, box-shadow .15s; }
+.category-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); }
+.category-icon { font-size: 2.25rem; color: var(--se-primary); }
+.product-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--se-primary); background: #fff4ee; }
+.price-old { text-decoration: line-through; color: #9ca3af; font-size: .875rem; }
+.promo { background: var(--se-dark); color: #fff; border-radius: 1rem; }
+.footer { background: var(--se-dark); color: #d1d5db; }
+.footer a { color: #d1d5db; text-decoration: none; }
+.footer a:hover { color: #fff; }
